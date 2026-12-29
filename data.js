@@ -1,9 +1,9 @@
 // Phonics Nexus — letter data (rebuilt 2026-12-29).
-// 26 letters, 81 words. 67 words point to a local picture in images/
-// (every path verified to exist in the site repo). 14 words have no
+// 26 letters, 81 words. 69 words point to a local picture in images/
+// (every path verified to exist in the site repo). 12 words have no
 // local picture yet: img is null and tile:true means "draw a letter tile
 // instead of a photo" — never hotlink an external image.
-// Unmatched words (picture still needed): Alligator, Airplane, Bear, Butterfly, Cow, Cake, Dolphin, Grapes, Insect, Juice, Nose, Night, Pizza, Yellow.
+// Unmatched words (picture still needed): Bear, Butterfly, Cow, Cake, Dolphin, Grapes, Insect, Juice, Nose, Night, Pizza, Yellow.
 // Note: Monkey uses images/downloadmonkey.jpg (verified: it is a monkey
 // cartoon); there is no images/monkey.jpg in the repo.
 const lettersData = {
@@ -16,8 +16,8 @@ const lettersData = {
         words: [
             { word: "Apple", img: "images/apple.jpg" },
             { word: "Ant", img: "images/ant.jpg" },
-            { word: "Alligator", img: null, tile: true },
-            { word: "Airplane", img: null, tile: true }
+            { word: "Alligator", img: "images/alligator.jpg" },
+            { word: "Airplane", img: "images/airplane.jpg" }
         ]
     },
     B: {

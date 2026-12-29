@@ -181,7 +181,9 @@ function playClip(src){
   });
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
+const PURE_BLENDS=new Set(['ba','ca','da','ab','ac','ad','bab','bac','bad','cab','cac','cad','dab','dac','dad']);
 async function playSounds(word, highlight){
+  if(PURE_BLENDS.has(word)){ const token=++playToken; const tiles=document.querySelectorAll('#tiles .tile'); tiles.forEach((t,i)=>setTimeout(()=>{if(token===playToken&&highlight)t.classList.add('on')},i*750)); await playClip('coding-audio/'+word+'-seg-merged.mp3'); tiles.forEach(t=>t.classList.remove('on')); return; }
   const token = ++playToken;
   const tiles = document.querySelectorAll('#tiles .tile');
   for(let i = 0; i < word.length; i++){
@@ -263,7 +265,7 @@ function selectBlend(word, autoplay){
   document.getElementById('focusImg').innerHTML =
     IMAGES[word] ? '<img src="' + IMAGES[word] + '" alt="">' : '';
   document.getElementById('playSounds').disabled = false;
-  const hasWord = !!WORD_AUDIO[word];
+  const hasWord = !!WORD_AUDIO[word] || PURE_BLENDS.has(word);
   document.getElementById('playWord').disabled = !hasWord;
   document.getElementById('focusNote').textContent = hasWord
     ? 'Sounds slowly first — then the whole recorded word.'
@@ -274,8 +276,10 @@ function selectBlend(word, autoplay){
 }
 document.getElementById('playSounds').onclick = () => { if(selectedBlend) playSounds(selectedBlend, true); };
 document.getElementById('playWord').onclick = async () => {
-  if(!selectedBlend || !WORD_AUDIO[selectedBlend]) return;
-  ++playToken; await playClip(WORD_AUDIO[selectedBlend]);
+  if(!selectedBlend) return;
+  ++playToken;
+  if(PURE_BLENDS.has(selectedBlend)) await playClip('coding-audio/'+selectedBlend+'-merged.mp3');
+  else if(WORD_AUDIO[selectedBlend]) await playClip(WORD_AUDIO[selectedBlend]);
 };
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   stageFilter = t.dataset.stage;

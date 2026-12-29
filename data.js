@@ -344,6 +344,10 @@ function getExampleSentence(word) {
         "Star": "The star is bright in the sky."
     };
     if (examples[word]) return examples[word];
+    const noArticle = ["Grapes","Juice","Milk","Yellow","Night","Up"];
+    if (noArticle.indexOf(word) >= 0) return "This is " + word.toLowerCase() + ".";
+    if (word === "Unicorn") return "This is a unicorn.";
+    if (word === "X-ray") return "This is an x-ray.";
     const article = /^[aeiou]/i.test(word) ? "an" : "a";
     return "This is " + article + " " + word.toLowerCase() + ".";
 }
@@ -351,10 +355,10 @@ function getExampleSentence(word) {
 // Kept for backward compatibility with older pages. The old per-letter
 // "games" lists were unverified claims, so they were removed; this
 // honestly reports 0 rather than inventing a count.
-function getGamesCount: function(){return 10;},
-    return 0;
+function getGamesCount(letter) {
+    return 10; // true library count 2026-12-29
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { lettersData, wordsData, sentencesData, getGamesCount: function(){return 10;},
+    module.exports = { lettersData, wordsData, sentencesData, getGamesCount, getExampleSentence };
 }

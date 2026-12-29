@@ -1,402 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Letter Games | Phonics Nexus</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: linear-gradient(145deg, #1e2a3a, #0f172a);
-            font-family: 'Inter', 'Comic Neue', sans-serif;
-            min-height: 100vh;
-            color: #fff;
-        }
-
-        /* Animated background glow */
-        .bg-glow {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            background: radial-gradient(circle at 70% 30%, rgba(255, 179, 71, 0.15), transparent 70%);
-            animation: gentleMove 8s infinite alternate;
-            z-index: 0;
-        }
-
-        @keyframes gentleMove {
-            0% { opacity: 0.4; transform: scale(1); }
-            100% { opacity: 0.8; transform: scale(1.05); }
-        }
-
-        /* Header Navigation */
-        .main-header {
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 179, 71, 0.3);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            padding: 1rem 2rem;
-        }
-
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .logo h1 {
-            font-size: 1.8rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #FFB347, #FF6B6B);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .logo p {
-            font-size: 0.8rem;
-            color: #FFE0B5;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 1.2rem;
-            flex-wrap: wrap;
-        }
-
-        .nav-link {
-            text-decoration: none;
-            color: #e2e8f0;
-            font-weight: 600;
-            padding: 0.5rem 1rem;
-            border-radius: 2rem;
-            transition: all 0.3s ease;
-            font-size: 0.95rem;
-        }
-
-        .nav-link:hover, .nav-link.active {
-            background: linear-gradient(135deg, #FFB347, #FF6B6B);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 2rem;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            margin-bottom: 2rem;
-            animation: fadeInUp 0.6s ease;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            background: linear-gradient(135deg, #FFB347, #FF6B6B);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.8rem;
-        }
-
-        .hero p {
-            color: #FFE0B5;
-            margin-top: 0.5rem;
-            font-size: 1rem;
-        }
-
-        /* Stats Bar */
-        .stats-bar {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .stat-card {
-            background: rgba(255, 179, 71, 0.1);
-            border-radius: 1rem;
-            padding: 0.8rem 1.5rem;
-            text-align: center;
-            border: 1px solid rgba(255, 179, 71, 0.3);
-        }
-
-        .stat-number {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: #FFB347;
-        }
-
-        .stat-label {
-            font-size: 0.8rem;
-            color: #FFE0B5;
-        }
-
-        /* Games Grid */
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.8rem;
-            margin-bottom: 2rem;
-        }
-
-        .game-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 1.5rem;
-            padding: 1.5rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 179, 71, 0.3);
-            animation: fadeInUp 0.5s ease;
-        }
-
-        .game-card:hover {
-            transform: translateY(-8px);
-            background: rgba(255, 255, 255, 0.2);
-            border-color: #FFB347;
-            box-shadow: 0 15px 30px -10px rgba(255, 179, 71, 0.4);
-        }
-
-        .game-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, #FFD966, #FFB347);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            display: inline-block;
-        }
-
-        .game-card h3 {
-            font-size: 1.4rem;
-            margin-bottom: 0.5rem;
-            color: #fff9e6;
-        }
-
-        .game-card p {
-            font-size: 0.85rem;
-            color: #cbd5e1;
-            margin-bottom: 1rem;
-            line-height: 1.4;
-        }
-
-        .game-difficulty {
-            display: inline-block;
-            padding: 0.3rem 0.8rem;
-            border-radius: 2rem;
-            font-size: 0.7rem;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-
-        .game-difficulty.easy {
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: white;
-        }
-
-        .game-difficulty.medium {
-            background: linear-gradient(135deg, #f59e0b, #d97706);
-            color: white;
-        }
-
-        .game-difficulty.hard {
-            background: linear-gradient(135deg, #ef4444, #dc2626);
-            color: white;
-        }
-
-        .game-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 0.5rem;
-        }
-
-        .play-btn {
-            color: #FFB347;
-            font-size: 0.8rem;
-            font-weight: bold;
-            transition: transform 0.2s;
-        }
-
-        .game-card:hover .play-btn {
-            transform: translateX(5px);
-            color: #FFD966;
-        }
-
-        /* Info Section */
-        .info-section {
-            background: linear-gradient(135deg, rgba(255, 179, 71, 0.1), rgba(255, 107, 107, 0.05));
-            border-radius: 1.5rem;
-            padding: 1.5rem;
-            margin-top: 1rem;
-            text-align: center;
-            border: 1px solid rgba(255, 179, 71, 0.3);
-        }
-
-        .info-section i {
-            font-size: 2rem;
-            color: #FFB347;
-            margin-bottom: 0.5rem;
-        }
-
-        .info-section h3 {
-            margin-bottom: 0.5rem;
-            color: #FFD966;
-        }
-
-        .info-section p {
-            font-size: 0.85rem;
-            color: #cbd5e1;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 2rem;
-            padding: 1rem;
-            font-size: 0.75rem;
-            color: #94a3b8;
-            border-top: 1px solid rgba(255, 179, 71, 0.2);
-        }
-
-        @media (max-width: 700px) {
-            body { padding: 0; }
-            .container { padding: 1rem; }
-            .hero h1 { font-size: 1.8rem; }
-            .games-grid { grid-template-columns: 1fr; gap: 1rem; }
-            .game-card h3 { font-size: 1.2rem; }
-            .nav-container { flex-direction: column; text-align: center; }
-            .nav-links { justify-content: center; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letter Games | Phonics Nexus</title>
+<meta name="description" content="Letter Games — a Phonics Nexus letter game with recorded sounds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--sky:#bfeaff;--sky2:#e8f9ff;--ink:#17365d;--coral:#ff6b5e;--yellow:#ffc93c;--green:#3ecf8e;--blue:#2f80ed;--purple:#9b5de5;--pink:#ff8fab;--paper:#fffdf4}
+body{margin:0;font-family:'Andika',system-ui,sans-serif;color:var(--ink);min-height:100vh;background:linear-gradient(180deg,var(--sky) 0,var(--sky2) 46%,#eaffef 100%)}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:14px}
+.ic{width:1.2em;height:1.2em;vertical-align:-.28em;display:inline-block}
+nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px clamp(14px,4vw,44px);background:rgba(255,253,244,.94);border-bottom:4px solid var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Baloo 2',cursive;font-weight:800;font-size:clamp(21px,3.4vw,30px);text-decoration:none;margin-inline-end:auto}
+.logo svg{width:44px;height:44px}
+.navlink{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:16px;padding:9px 16px;border:3px solid var(--ink);border-radius:999px;background:#fff;box-shadow:0 4px 0 var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.navlink:hover,.navlink:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.navlink.home{background:var(--yellow)}
+.wrap{max-width:980px;margin:0 auto;padding:20px clamp(12px,3vw,30px) 44px}
+.card{background:var(--paper);border:4px solid var(--ink);border-radius:30px;box-shadow:0 8px 0 var(--ink);padding:clamp(16px,3vw,30px)}
+h1{font-family:'Baloo 2',cursive;font-weight:800;font-size:clamp(30px,6vw,48px);margin:0;text-align:center;line-height:1.1}
+.sub{text-align:center;font-size:clamp(16px,2.8vw,20px);font-weight:700;color:#33517a;margin:8px 0 4px}
+.hud{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 8px}
+.pill{background:#fff;border:3px solid var(--ink);border-radius:999px;padding:5px 16px;font-weight:700;font-size:16px}
+.progress{height:18px;background:#fff;border:3px solid var(--ink);border-radius:999px;overflow:hidden;margin:8px auto;max-width:620px}
+.progress>div{height:100%;background:var(--green);width:0;transition:width .4s}
+.prompt{text-align:center;font-size:clamp(19px,4vw,26px);font-weight:700;margin:12px 0}
+.feedback{text-align:center;font-size:20px;font-weight:700;min-height:32px;margin:12px 0}
+.feedback.good{color:#128a4c}.feedback.try{color:#c2410c}
+.btn{cursor:pointer;font-family:'Baloo 2',cursive;font-weight:700;font-size:18px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:11px 20px;transition:transform .12s,box-shadow .12s;min-height:52px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.coral{background:var(--coral);color:#fff}.btn.blue{background:var(--blue);color:#fff}.btn.green{background:var(--green);color:#fff}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:14px 0}
+.hidden{display:none!important}
+.center{text-align:center}
+.biglisten{font-size:23px;padding:16px 32px;border-radius:20px}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.wrong{animation:shake .4s;background:#ffe1db!important}
+.hintout{outline:5px solid var(--coral);outline-offset:3px}
+footer{text-align:center;padding:22px 16px;font-weight:700;color:#41618f}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero{text-align:center;margin:10px 0 22px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}.gcard{display:block;background:var(--paper);border:4px solid var(--ink);border-radius:30px;overflow:hidden;box-shadow:0 8px 0 var(--ink);text-decoration:none;transition:transform .18s,box-shadow .18s}.gcard:hover,.gcard:active{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 14px 0 var(--ink)}.gcard .art{height:150px;display:grid;place-items:center;border-bottom:4px solid var(--ink)}.gcard .art .ic{width:110px;height:110px}.gbody{padding:16px 20px 20px}.gbody h2{font-family:'Baloo 2',cursive;font-size:27px;margin:0;line-height:1.15}.gbody p{font-size:16px;line-height:1.45;color:#33517a;margin:6px 0 4px}.tag{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:2px 12px;font-weight:700;font-size:13px;margin-top:8px}.go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;margin-inline-start:8px;font-family:'Baloo 2',cursive;font-weight:700;font-size:17px;padding:7px 16px;border:3px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 var(--ink)}.how{margin-top:26px;text-align:center}.how h2{font-family:'Baloo 2',cursive;margin:0 0 8px}.how p{font-size:17px;line-height:1.55;color:#33517a;max-width:680px;margin:0 auto}</style>
 </head>
 <body>
-<div class="bg-glow"></div>
+<nav aria-label="Main">
+<a class="logo" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="10" width="26" height="26" rx="7" fill="#ff6b5e" stroke="#17365d" stroke-width="3.5"/><text x="17" y="31" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="21" fill="#fff">A</text><rect x="30" y="26" width="26" height="26" rx="7" fill="#ffc93c" stroke="#17365d" stroke-width="3.5"/><text x="43" y="47" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="21" fill="#17365d">b</text></svg><span>Phonics Nexus</span></a>
+<a class="navlink home" href="index.html"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 30 32 9l24 21v25H40V40H24v15H8z" fill="#ffc93c" stroke="#17365d" stroke-width="3.5" stroke-linejoin="round"/></svg>Home</a>
+<a class="navlink" href="letter-games.html"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="5" y="19" width="54" height="28" rx="14" fill="#9b5de5" stroke="#17365d" stroke-width="3.5"/><path d="M20 27v12M14 33h12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="43" cy="29" r="4" fill="#ffc93c"/><circle cx="51" cy="37" r="4" fill="#ff8fab"/></svg>All Games</a>
+<a class="navlink" href="alphabet-games.html"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="24" cy="40" r="17" fill="#bfeaff" stroke="#17365d" stroke-width="3.5"/><circle cx="46" cy="20" r="12" fill="#fff3cf" stroke="#17365d" stroke-width="3.5"/><circle cx="50" cy="47" r="10" fill="#ffe7ef" stroke="#17365d" stroke-width="3.5"/><circle cx="18" cy="33" r="4.5" fill="#fff"/></svg>Alphabet Games</a>
+</nav>
+<div class="wrap">
 
-<header class="main-header">
-    <nav class="nav-container">
-        <div class="logo">
-            <h1>🔤 Phonics Nexus</h1>
-            <p>Learn to read through play</p>
-        </div>
-        <div class="nav-links">
-            <a href="index.html" class="nav-link">🏠 Home</a>
-            <a href="letters-grid.html" class="nav-link">🔤 Letters</a>
-            <a href="letter-games.html" class="nav-link active">🎮 Games</a>
-            <a href="my-first-coding.html" class="nav-link">💻 Coding</a>
-            <a href="simple-words.html" class="nav-link">📖 Words</a>
-            <a href="simple-sentences.html" class="nav-link">📝 Sentences</a>
-        </div>
-    </nav>
+<header class="hero">
+<h1><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="5" y="19" width="54" height="28" rx="14" fill="#9b5de5" stroke="#17365d" stroke-width="3.5"/><path d="M20 27v12M14 33h12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="43" cy="29" r="4" fill="#ffc93c"/><circle cx="51" cy="37" r="4" fill="#ff8fab"/></svg> Letter Games</h1>
+<p class="sub">Ten games to hear, match, spin and trace the letters. Listen slowly — there is no hurry.</p>
+<div class="hud"><span class="pill"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 5l8 17 18.5 2.4-13.6 12.7 3.5 18.3L32 46.6 15.6 55.4l3.5-18.3L5.5 24.4 24 22z" fill="#ffc93c" stroke="#17365d" stroke-width="3.5" stroke-linejoin="round"/></svg> 10 games</span><span class="pill">26 letters</span><span class="pill">Recorded sounds</span></div>
 </header>
-
-<div class="container">
-    <div class="hero">
-        <h1><i class="fas fa-gamepad"></i> Letter Games Library</h1>
-        <p>All our phonics games in one place – click any game to play!</p>
-    </div>
-
-    <div class="stats-bar">
-        <div class="stat-card">
-            <div class="stat-number">7+</div>
-            <div class="stat-label">Interactive Games</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">3</div>
-            <div class="stat-label">Difficulty Levels</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">26</div>
-            <div class="stat-label">Letters Covered</div>
-        </div>
-    </div>
-
-    <div id="gamesGrid" class="games-grid"></div>
-
-    <div class="info-section">
-        <i class="fas fa-star"></i>
-        <h3>How to Play</h3>
-        <p>Click on any game card to start playing. Each game helps you practice different phonics skills like letter recognition, matching, tracing, and listening. New games added regularly!</p>
-    </div>
-
-    <footer>✨ New games added regularly. Have fun learning!</footer>
+<main class="cards" aria-label="Choose a game">
+<a class="gcard" href="alphabet-games.html">
+<div class="art" style="background:#ffe3e0"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="26" cy="26" r="18" fill="#bfeaff" stroke="#17365d" stroke-width="4"/><text x="26" y="37" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="28" fill="#2f80ed">a</text><path d="M40 40l15 15" stroke="#ff6b5e" stroke-width="9" stroke-linecap="round"/></svg></div>
+<div class="gbody"><h2>Letter Hunt</h2><p>Find every matching letter — big and small.</p>
+<span class="tag">Meet the letters</span><span class="go" style="background:#ff6b5e">Play <svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M22 10l22 22-22 22" fill="none" stroke="#17365d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+<a class="gcard" href="alphabet-games.html">
+<div class="art" style="background:#dff3ff"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M18 36V24a14 11 0 0 1 28 0v12z" fill="#2f80ed" stroke="#17365d" stroke-width="3.5"/><rect x="18" y="29" width="28" height="7" fill="#ff6b5e"/><rect x="7" y="36" width="50" height="8" rx="4" fill="#17365d"/><circle cx="24" cy="54" r="3.2" fill="#17365d"/><path d="M32 47a9 9 0 0 1 0 14M39 43a15 15 0 0 1 0 22" fill="none" stroke="#ff6b5e" stroke-width="4" stroke-linecap="round"/></svg></div>
+<div class="gbody"><h2>Sound Detective</h2><p>Listen to the sound. Which letter makes it?</p>
+<span class="tag">Hear the sounds</span><span class="go" style="background:#2f80ed">Play <svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M22 10l22 22-22 22" fill="none" stroke="#17365d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+<a class="gcard" href="alphabet-games.html">
+<div class="art" style="background:#f1e6ff"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="24" cy="40" r="17" fill="#bfeaff" stroke="#17365d" stroke-width="3.5"/><circle cx="46" cy="20" r="12" fill="#fff3cf" stroke="#17365d" stroke-width="3.5"/><circle cx="50" cy="47" r="10" fill="#ffe7ef" stroke="#17365d" stroke-width="3.5"/><circle cx="18" cy="33" r="4.5" fill="#fff"/></svg></div>
+<div class="gbody"><h2>Bubble Pop</h2><p>Pop only the bubbles with the target letter.</p>
+<span class="tag">Match and remember</span><span class="go" style="background:#9b5de5">Play <svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M22 10l22 22-22 22" fill="none" stroke="#17365d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+<a class="gcard" href="games/my-game.html">
+<div class="art" style="background:#fff3cf"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M44 12a20 20 0 0 1 6 38c-4 3-6 6-12 6-8 0-12-5-12-12" fill="none" stroke="#17365d" stroke-width="5" stroke-linecap="round"/><path d="M38 24a9 9 0 0 1 3 17" fill="none" stroke="#ff6b5e" stroke-width="5" stroke-linecap="round"/></svg></div>
+<div class="gbody"><h2>Listen & Click</h2><p>Listen to the sound and tap the letter that makes it. 8 rounds, all 26 letters.</p>
+<span class="tag">Hear the sounds</span><span class="go" style="background:#ffc93c">Play <svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M22 10l22 22-22 22" fill="none" stroke="#17365d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+<a class="gcard" href="games/computer-teacher-tic-tac-toe.html">
+<div class="art" style="background:#e4fbf0"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="8" y="8" width="48" height="48" rx="8" fill="#fff" stroke="#17365d" stroke-width="3.5"/><path d="M24 8v48M40 8v48M8 24h48M8 40h48" stroke="#17365d" stroke-width="3.5"/><path d="M13 13l6 6M19 13l-6 6" stroke="#ff6b5e" stroke-width="3.5" stroke-linecap="round"/><circle cx="48" cy="48" r="4.5" fill="none" stroke="#2f80ed" stroke-width="3.5"/></svg></div>
+<div class="gbody"><h2>Letter Tic-Tac-Toe</h2><p>Listen, tap the right letter, and make a line of three. 3 levels.</p>
+<span class="tag">Hear the sounds</span><span class="go" style="background:#3ecf8e">Play <svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M22 10l22 22-22 22" fill="none" stroke="#17365d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+<a class="gcard" href="games/magnetic-letters.html">
+<div class="art" style="background:#ffe7ef"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 8v24a18 18 0 0 0 36 0V8H36v24a4 4 0 0 1-8 0V8z" fill="#ff6b5e" stroke="#17365d" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 8h14v12H14zM36 8h14v12H36z" fill="#fff" stroke="#17365d" stroke-width="3.5"/></svg></div>
+<div class="gbody"><h2>Magnetic Letters</h2><p>Find the letter for the sound and stick it on the fridge.</p>
+<span class="tag">Meet the letters</span><span class="go" style="background:#ff8fab">Play <svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M22 10l22 22-22 22" fill="none" stroke="#17365d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+<a class="gcard" href="games/match-picture-letter.html">
+<div class="art" style="background:#dff3ff"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="6" y="10" width="52" height="44" rx="6" fill="#dff3ff" stroke="#17365d" stroke-width="3.5"/><circle cx="20" cy="24" r="6" fill="#ffc93c" stroke="#17365d" stroke-width="3"/><path d="M8 50l16-16 12 12 10-9 10 13z" fill="#3ecf8e" stroke="#17365d" stroke-width="3" stroke-linejoin="round"/></svg></div>
+<div class="gbody"><h2>Match Picture to Letter</h2><p>Match each picture to the letter of its first sound. 12 pictures.</p>
+<span class="tag">First sounds</span><span class="go" style="background:#2f80ed">Play <svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M22 10l22 22-22 22" fill="none" stroke="#17365d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+<a class="gcard" href="games/match-to-letter-f.html">
+<div class="art" style="background:#fff3cf"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="12" y="8" width="40" height="48" rx="10" fill="#ffc93c" stroke="#17365d" stroke-width="3.5"/><text x="32" y="46" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="36" fill="#17365d">F</text></svg></div>
+<div class="gbody"><h2>Match to Letter F</h2><p>Find every picture that starts with the F sound.</p>
+<span class="tag">First sounds</span><span class="go" style="background:#ffc93c">Play <svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M22 10l22 22-22 22" fill="none" stroke="#17365d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+<a class="gcard" href="games/spinning-wheel.html">
+<div class="art" style="background:#ffe3e0"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="34" r="24" fill="#ffc93c" stroke="#17365d" stroke-width="3.5"/><path d="M32 34 32 10M32 34l21 12M32 34 11 46" stroke="#17365d" stroke-width="3.5"/><path d="M32 34l21-12M32 34 11 22" stroke="#ff6b5e" stroke-width="5"/><circle cx="32" cy="34" r="6" fill="#2f80ed" stroke="#17365d" stroke-width="3"/><path d="M26 2h12l-6 10z" fill="#ff6b5e" stroke="#17365d" stroke-width="3" stroke-linejoin="round"/></svg></div>
+<div class="gbody"><h2>Spinning Wheel</h2><p>Spin, listen to the first sound, and find the word. 8 words.</p>
+<span class="tag">First sounds</span><span class="go" style="background:#ff6b5e">Play <svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M22 10l22 22-22 22" fill="none" stroke="#17365d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+<a class="gcard" href="games/tracing-game.html">
+<div class="art" style="background:#e4fbf0"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M44 6l14 14L24 54l-16 4 4-16z" fill="#ffc93c" stroke="#17365d" stroke-width="3.5" stroke-linejoin="round"/><path d="M38 12l14 14M12 44l8 8" stroke="#17365d" stroke-width="3.5"/></svg></div>
+<div class="gbody"><h2>Trace & Learn</h2><p>Trace big and small letters, all 26, with your finger or mouse.</p>
+<span class="tag">Writing letters</span><span class="go" style="background:#3ecf8e">Play <svg class="ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M22 10l22 22-22 22" fill="none" stroke="#17365d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+</main>
+<section class="card how"><h2>How to play</h2>
+<p>Tap a game card to start. Every game speaks with recorded sounds — tap the speaker button to listen again, as many times as you like. Wrong taps are fine: listen again and try once more. A hint will help you after two tries.</p></section>
 </div>
-
+<footer>Phonics Nexus — recorded sounds only. Listen slowly, think, then tap.</footer>
 <script>
-    // Games list
-    const gamesList = [
-        { id: "spinning-wheel", name: "Spinning Wheel", description: "Spin the wheel and match the word to the correct picture!", icon: "fa-cog", difficulty: "easy" },
-        { id: "match-picture-letter", name: "Match Picture to Letter", description: "Match each picture with the correct letter (A-D).", icon: "fa-puzzle-piece", difficulty: "easy" },
-        { id: "computer-teacher-tic-tac-toe", name: "Computer Teacher – Letter Tic‑Tac‑Toe", description: "Listen to the letter and click the correct cell. Complete a line to win!", icon: "fa-chalkboard-teacher", difficulty: "medium" },
-        { id: "match-to-letter-f", name: "Match to Letter F", description: "Connect pictures that start with F to the letter F.", icon: "fa-link", difficulty: "easy" },
-        { id: "my-game", name: "Listen & Click", description: "Listen to the letter and click the correct button!", icon: "fa-ear-listen", difficulty: "easy" },
-        { id: "magnetic-letters", name: "Magnetic Letters", description: "Listen to the teacher, pick the correct magnetic letter, and place it on the fridge!", icon: "fa-magnet", difficulty: "easy" },
-        { id: "tracing-game", name: "Trace & Learn", description: "Practice writing letters on an interactive board with guided tracing.", icon: "fa-pencil-ruler", difficulty: "easy" }
-    ];
+"use strict";
 
-    function loadGames() {
-        const grid = document.getElementById('gamesGrid');
-        if (!grid) return;
-
-        grid.innerHTML = '';
-        gamesList.forEach(game => {
-            const card = document.createElement('div');
-            card.className = 'game-card';
-            card.onclick = () => window.location.href = `games/${game.id}.html`;
-
-            let difficultyClass = '';
-            if (game.difficulty === 'easy') difficultyClass = 'easy';
-            else if (game.difficulty === 'medium') difficultyClass = 'medium';
-            else if (game.difficulty === 'hard') difficultyClass = 'hard';
-
-            card.innerHTML = `
-                <div class="game-icon"><i class="fas ${game.icon}"></i></div>
-                <h3>${game.name}</h3>
-                <p>${game.description}</p>
-                <div class="game-footer">
-                    <div class="game-difficulty ${difficultyClass}">⭐ ${game.difficulty.toUpperCase()}</div>
-                    <div class="play-btn">Play now <i class="fas fa-arrow-right"></i></div>
-                </div>
-            `;
-            grid.appendChild(card);
-        });
-    }
-
-    loadGames();
 </script>
 </body>
 </html>

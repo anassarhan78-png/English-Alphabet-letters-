@@ -1,292 +1,340 @@
-// Complete data for 26 letters with words and images from the internet
+// Phonics Nexus — letter data (rebuilt 2026-12-29).
+// 26 letters, 81 words. 67 words point to a local picture in images/
+// (every path verified to exist in the site repo). 14 words have no
+// local picture yet: img is null and tile:true means "draw a letter tile
+// instead of a photo" — never hotlink an external image.
+// Unmatched words (picture still needed): Alligator, Airplane, Bear, Butterfly, Cow, Cake, Dolphin, Grapes, Insect, Juice, Nose, Night, Pizza, Yellow.
+// Note: Monkey uses images/downloadmonkey.jpg (verified: it is a monkey
+// cartoon); there is no images/monkey.jpg in the repo.
 const lettersData = {
     A: {
         name: "A",
+        upper: "A",
+        lower: "a",
         sound: "æ",
+        example: "Apple",
         words: [
-            { word: "Apple", img: "https://cdn.pixabay.com/photo/2020/05/23/16/22/apple-5210665_640.jpg" },
-            { word: "Ant", img: "https://cdn.pixabay.com/photo/2016/04/19/18/01/ant-1339560_640.jpg" },
-            { word: "Alligator", img: "https://cdn.pixabay.com/photo/2016/03/04/19/36/alligator-1236333_640.jpg" },
-            { word: "Airplane", img: "https://cdn.pixabay.com/photo/2016/11/29/06/52/airplane-1868029_640.jpg" }
-        ],
-        games: ["initial_sound_match", "find_the_letter", "memory_match"]
+            { word: "Apple", img: "images/apple.jpg" },
+            { word: "Ant", img: "images/ant.jpg" },
+            { word: "Alligator", img: null, tile: true },
+            { word: "Airplane", img: null, tile: true }
+        ]
     },
     B: {
         name: "B",
+        upper: "B",
+        lower: "b",
         sound: "b",
+        example: "Ball",
         words: [
-            { word: "Ball", img: "https://cdn.pixabay.com/photo/2012/04/26/21/27/ball-43370_640.png" },
-            { word: "Banana", img: "https://cdn.pixabay.com/photo/2017/07/10/23/45/bananas-2491881_640.jpg" },
-            { word: "Bear", img: "https://cdn.pixabay.com/photo/2020/07/03/17/57/bear-5366449_640.jpg" },
-            { word: "Butterfly", img: "https://cdn.pixabay.com/photo/2016/03/27/21/58/butterfly-1284088_640.jpg" }
-        ],
-        games: ["blending_ba_ab", "syllable_sort", "word_builder"]
+            { word: "Ball", img: "images/ball.jpg" },
+            { word: "Banana", img: "images/banana.jpg" },
+            { word: "Bear", img: null, tile: true },
+            { word: "Butterfly", img: null, tile: true }
+        ]
     },
     C: {
         name: "C",
+        upper: "C",
+        lower: "c",
         sound: "k",
+        example: "Cat",
         words: [
-            { word: "Cat", img: "https://cdn.pixabay.com/photo/2017/11/09/21/41/cat-2934720_640.jpg" },
-            { word: "Car", img: "https://cdn.pixabay.com/photo/2014/07/31/23/10/car-407178_640.jpg" },
-            { word: "Cow", img: "https://cdn.pixabay.com/photo/2019/07/18/17/20/cow-4346793_640.jpg" },
-            { word: "Cake", img: "https://cdn.pixabay.com/photo/2019/10/02/19/41/cake-4521589_640.jpg" }
-        ],
-        games: ["blending_cab_bad", "picture_match", "drag_and_drop"]
+            { word: "Cat", img: "images/cat.jpg" },
+            { word: "Car", img: "images/car.jpg" },
+            { word: "Cow", img: null, tile: true },
+            { word: "Cake", img: null, tile: true }
+        ]
     },
     D: {
         name: "D",
+        upper: "D",
+        lower: "d",
         sound: "d",
+        example: "Dog",
         words: [
-            { word: "Dog", img: "https://cdn.pixabay.com/photo/2016/12/13/05/15/puppy-1903313_640.jpg" },
-            { word: "Duck", img: "https://cdn.pixabay.com/photo/2017/08/27/16/46/duck-2687207_640.jpg" },
-            { word: "Dolphin", img: "https://cdn.pixabay.com/photo/2016/07/15/16/18/dolphin-1519330_640.jpg" }
-        ],
-        games: ["initial_sound_match", "tracing_game"]
+            { word: "Dog", img: "images/dog.jpg" },
+            { word: "Duck", img: "images/duck.jpg" },
+            { word: "Dolphin", img: null, tile: true }
+        ]
     },
     E: {
         name: "E",
+        upper: "E",
+        lower: "e",
         sound: "ɛ",
+        example: "Egg",
         words: [
-            { word: "Egg", img: "https://cdn.pixabay.com/photo/2015/09/17/08/31/egg-944057_640.jpg" },
-            { word: "Elephant", img: "https://cdn.pixabay.com/photo/2016/11/14/04/13/elephant-1822636_640.jpg" },
-            { word: "Eagle", img: "https://cdn.pixabay.com/photo/2020/05/02/20/09/eagle-5121560_640.jpg" }
-        ],
-        games: ["find_the_letter", "memory_match"]
+            { word: "Egg", img: "images/egg.jpg" },
+            { word: "Elephant", img: "images/elephant.jpg" },
+            { word: "Eagle", img: "images/eagle.jpg" }
+        ]
     },
     F: {
         name: "F",
+        upper: "F",
+        lower: "f",
         sound: "f",
+        example: "Fish",
         words: [
-            { word: "Fish", img: "https://cdn.pixabay.com/photo/2016/02/19/11/20/fish-1210060_640.jpg" },
-            { word: "Frog", img: "https://cdn.pixabay.com/photo/2018/08/20/21/23/frog-3619149_640.jpg" },
-            { word: "Flower", img: "https://cdn.pixabay.com/photo/2015/05/07/15/01/flower-756714_640.jpg" }
-        ],
-        games: ["initial_sound_match", "word_builder"]
+            { word: "Fish", img: "images/fish.jpg" },
+            { word: "Frog", img: "images/frog.jpg" },
+            { word: "Flower", img: "images/flower.jpg" }
+        ]
     },
     G: {
         name: "G",
+        upper: "G",
+        lower: "g",
         sound: "g",
+        example: "Goat",
         words: [
-            { word: "Goat", img: "https://cdn.pixabay.com/photo/2018/07/10/20/48/goat-3530045_640.jpg" },
-            { word: "Giraffe", img: "https://cdn.pixabay.com/photo/2017/02/07/16/47/giraffe-2046240_640.jpg" },
-            { word: "Grapes", img: "https://cdn.pixabay.com/photo/2017/07/05/14/23/grapes-2474897_640.jpg" }
-        ],
-        games: ["syllable_sort", "picture_match"]
+            { word: "Goat", img: "images/goat.jpg" },
+            { word: "Giraffe", img: "images/giraffe.jpg" },
+            { word: "Grapes", img: null, tile: true }
+        ]
     },
     H: {
         name: "H",
+        upper: "H",
+        lower: "h",
         sound: "h",
+        example: "House",
         words: [
-            { word: "House", img: "https://cdn.pixabay.com/photo/2016/06/24/10/47/house-1477041_640.jpg" },
-            { word: "Horse", img: "https://cdn.pixabay.com/photo/2016/09/17/12/57/horse-1676215_640.jpg" },
-            { word: "Hat", img: "https://cdn.pixabay.com/photo/2017/01/19/21/06/hat-1993423_640.jpg" }
-        ],
-        games: ["initial_sound_match", "drag_and_drop"]
+            { word: "House", img: "images/house.jpg" },
+            { word: "Horse", img: "images/horse.jpg" },
+            { word: "Hat", img: "images/hat.jpg" }
+        ]
     },
     I: {
         name: "I",
+        upper: "I",
+        lower: "i",
         sound: "ɪ",
+        example: "Igloo",
         words: [
-            { word: "Igloo", img: "https://cdn.pixabay.com/photo/2016/11/29/06/20/igloo-1867924_640.jpg" },
-            { word: "Insect", img: "https://cdn.pixabay.com/photo/2018/03/04/15/27/insect-3197442_640.jpg" },
-            { word: "Ice Cream", img: "https://cdn.pixabay.com/photo/2017/07/28/14/29/ice-cream-2548840_640.jpg" }
-        ],
-        games: ["find_the_letter", "memory_match"]
+            { word: "Igloo", img: "images/igloo.jpg" },
+            { word: "Insect", img: null, tile: true },
+            { word: "Ice Cream", img: "images/icecream.jpg" }
+        ]
     },
     J: {
         name: "J",
+        upper: "J",
+        lower: "j",
         sound: "dʒ",
+        example: "Jellyfish",
         words: [
-            { word: "Jellyfish", img: "https://cdn.pixabay.com/photo/2019/06/17/10/26/jellyfish-4280086_640.jpg" },
-            { word: "Jacket", img: "https://cdn.pixabay.com/photo/2017/08/07/21/21/jacket-2606409_640.jpg" },
-            { word: "Juice", img: "https://cdn.pixabay.com/photo/2017/09/20/17/55/juice-2769343_640.jpg" }
-        ],
-        games: ["initial_sound_match", "word_builder"]
+            { word: "Jellyfish", img: "images/jellyfish.jpg" },
+            { word: "Jacket", img: "images/jacket.jpg" },
+            { word: "Juice", img: null, tile: true }
+        ]
     },
     K: {
         name: "K",
+        upper: "K",
+        lower: "k",
         sound: "k",
+        example: "Kite",
         words: [
-            { word: "Kite", img: "https://cdn.pixabay.com/photo/2013/07/13/12/07/kite-159218_640.png" },
-            { word: "Kangaroo", img: "https://cdn.pixabay.com/photo/2018/05/27/20/20/kangaroo-3434465_640.jpg" },
-            { word: "Key", img: "https://cdn.pixabay.com/photo/2014/04/03/10/03/key-309624_640.png" }
-        ],
-        games: ["syllable_sort", "picture_match"]
+            { word: "Kite", img: "images/kite.jpg" },
+            { word: "Kangaroo", img: "images/kangaroo.jpg" },
+            { word: "Key", img: "images/key.jpg" }
+        ]
     },
     L: {
         name: "L",
+        upper: "L",
+        lower: "l",
         sound: "l",
+        example: "Lion",
         words: [
-            { word: "Lion", img: "https://cdn.pixabay.com/photo/2017/08/30/12/45/lion-2697070_640.jpg" },
-            { word: "Leaf", img: "https://cdn.pixabay.com/photo/2015/09/09/20/22/leaf-932696_640.jpg" },
-            { word: "Ladybug", img: "https://cdn.pixabay.com/photo/2016/03/27/20/07/ladybug-1283841_640.jpg" }
-        ],
-        games: ["initial_sound_match", "drag_and_drop"]
+            { word: "Lion", img: "images/lion.jpg" },
+            { word: "Leaf", img: "images/leaf.jpg" },
+            { word: "Ladybug", img: "images/ladybug.jpg" }
+        ]
     },
     M: {
         name: "M",
+        upper: "M",
+        lower: "m",
         sound: "m",
+        example: "Monkey",
         words: [
-            { word: "Monkey", img: "https://cdn.pixabay.com/photo/2016/11/29/03/53/monkey-1867268_640.jpg" },
-            { word: "Moon", img: "https://cdn.pixabay.com/photo/2017/08/30/01/05/moon-2698362_640.jpg" },
-            { word: "Milk", img: "https://cdn.pixabay.com/photo/2016/12/06/18/27/milk-1887389_640.jpg" }
-        ],
-        games: ["find_the_letter", "memory_match"]
+            { word: "Monkey", img: "images/downloadmonkey.jpg" },
+            { word: "Moon", img: "images/moon.jpg" },
+            { word: "Milk", img: "images/milk.jpg" }
+        ]
     },
     N: {
         name: "N",
+        upper: "N",
+        lower: "n",
         sound: "n",
+        example: "Nest",
         words: [
-            { word: "Nest", img: "https://cdn.pixabay.com/photo/2020/05/12/09/00/nest-5160142_640.jpg" },
-            { word: "Nose", img: "https://cdn.pixabay.com/photo/2016/12/26/15/38/nose-1932273_640.jpg" },
-            { word: "Night", img: "https://cdn.pixabay.com/photo/2016/11/22/21/21/night-1850083_640.jpg" }
-        ],
-        games: ["initial_sound_match", "word_builder"]
+            { word: "Nest", img: "images/nest.jpg" },
+            { word: "Nose", img: null, tile: true },
+            { word: "Night", img: null, tile: true }
+        ]
     },
     O: {
         name: "O",
+        upper: "O",
+        lower: "o",
         sound: "ɒ",
+        example: "Octopus",
         words: [
-            { word: "Octopus", img: "https://cdn.pixabay.com/photo/2018/10/05/13/41/octopus-3726312_640.jpg" },
-            { word: "Orange", img: "https://cdn.pixabay.com/photo/2017/01/20/15/06/orange-1995056_640.jpg" },
-            { word: "Owl", img: "https://cdn.pixabay.com/photo/2018/11/23/15/38/owl-3834249_640.jpg" }
-        ],
-        games: ["syllable_sort", "picture_match"]
+            { word: "Octopus", img: "images/octopus.jpg" },
+            { word: "Orange", img: "images/orange.jpg" },
+            { word: "Owl", img: "images/owl.jpg" }
+        ]
     },
     P: {
         name: "P",
+        upper: "P",
+        lower: "p",
         sound: "p",
+        example: "Penguin",
         words: [
-            { word: "Penguin", img: "https://cdn.pixabay.com/photo/2017/07/05/15/41/penguin-2474606_640.jpg" },
-            { word: "Panda", img: "https://cdn.pixabay.com/photo/2018/01/02/15/44/panda-3056207_640.jpg" },
-            { word: "Pizza", img: "https://cdn.pixabay.com/photo/2017/12/05/20/10/pizza-3000285_640.jpg" }
-        ],
-        games: ["initial_sound_match", "drag_and_drop"]
+            { word: "Penguin", img: "images/penguin.jpg" },
+            { word: "Panda", img: "images/panda.jpg" },
+            { word: "Pizza", img: null, tile: true }
+        ]
     },
     Q: {
         name: "Q",
+        upper: "Q",
+        lower: "q",
         sound: "kw",
+        example: "Queen",
         words: [
-            { word: "Queen", img: "https://cdn.pixabay.com/photo/2014/09/24/14/30/crown-459344_640.png" },
-            { word: "Quail", img: "https://cdn.pixabay.com/photo/2017/02/07/16/47/quail-2046374_640.jpg" },
-            { word: "Question", img: "https://cdn.pixabay.com/photo/2014/04/03/11/53/question-mark-311859_640.png" }
-        ],
-        games: ["find_the_letter", "memory_match"]
+            { word: "Queen", img: "images/queen.jpg" },
+            { word: "Quail", img: "images/quail.jpg" },
+            { word: "Question", img: "images/question.jpg" }
+        ]
     },
     R: {
         name: "R",
+        upper: "R",
+        lower: "r",
         sound: "r",
+        example: "Rabbit",
         words: [
-            { word: "Rabbit", img: "https://cdn.pixabay.com/photo/2017/08/07/22/26/rabbit-2607848_640.jpg" },
-            { word: "Rainbow", img: "https://cdn.pixabay.com/photo/2015/09/09/20/22/rainbow-932706_640.jpg" },
-            { word: "Robot", img: "https://cdn.pixabay.com/photo/2016/03/09/09/33/robot-1245888_640.jpg" }
-        ],
-        games: ["initial_sound_match", "word_builder"]
+            { word: "Rabbit", img: "images/rabbit.jpg" },
+            { word: "Rainbow", img: "images/rainbow.jpg" },
+            { word: "Robot", img: "images/robot.jpg" }
+        ]
     },
     S: {
         name: "S",
+        upper: "S",
+        lower: "s",
         sound: "s",
+        example: "Sun",
         words: [
-            { word: "Sun", img: "https://cdn.pixabay.com/photo/2016/10/20/18/35/sun-1756274_640.jpg" },
-            { word: "Snake", img: "https://cdn.pixabay.com/photo/2016/11/21/17/02/snake-1846889_640.jpg" },
-            { word: "Star", img: "https://cdn.pixabay.com/photo/2012/04/26/21/28/star-43390_640.png" }
-        ],
-        games: ["syllable_sort", "picture_match"]
+            { word: "Sun", img: "images/sun.jpg" },
+            { word: "Snake", img: "images/snake.jpg" },
+            { word: "Star", img: "images/star.jpg" }
+        ]
     },
     T: {
         name: "T",
+        upper: "T",
+        lower: "t",
         sound: "t",
+        example: "Tiger",
         words: [
-            { word: "Tiger", img: "https://cdn.pixabay.com/photo/2018/01/28/12/58/tiger-3113492_640.jpg" },
-            { word: "Turtle", img: "https://cdn.pixabay.com/photo/2020/10/04/14/19/turtle-5627092_640.jpg" },
-            { word: "Tree", img: "https://cdn.pixabay.com/photo/2015/09/02/12/55/tree-918730_640.jpg" }
-        ],
-        games: ["initial_sound_match", "drag_and_drop"]
+            { word: "Tiger", img: "images/tiger.jpg" },
+            { word: "Turtle", img: "images/turtle.jpg" },
+            { word: "Tree", img: "images/tree.jpg" }
+        ]
     },
     U: {
         name: "U",
+        upper: "U",
+        lower: "u",
         sound: "ʌ",
+        example: "Umbrella",
         words: [
-            { word: "Umbrella", img: "https://cdn.pixabay.com/photo/2017/05/21/22/03/umbrella-2332065_640.jpg" },
-            { word: "Unicorn", img: "https://cdn.pixabay.com/photo/2016/09/28/11/41/unicorn-1701003_640.jpg" },
-            { word: "Up", img: "https://cdn.pixabay.com/photo/2016/12/13/05/17/up-1903325_640.png" }
-        ],
-        games: ["find_the_letter", "memory_match"]
+            { word: "Umbrella", img: "images/umbrella.jpg" },
+            { word: "Unicorn", img: "images/unicorn.jpg" },
+            { word: "Up", img: "images/up.jpg" }
+        ]
     },
     V: {
         name: "V",
+        upper: "V",
+        lower: "v",
         sound: "v",
+        example: "Violin",
         words: [
-            { word: "Violin", img: "https://cdn.pixabay.com/photo/2018/03/15/14/39/violin-3226958_640.jpg" },
-            { word: "Volcano", img: "https://cdn.pixabay.com/photo/2013/07/18/10/55/volcano-163479_640.jpg" },
-            { word: "Van", img: "https://cdn.pixabay.com/photo/2014/07/31/23/15/van-407179_640.jpg" }
-        ],
-        games: ["initial_sound_match", "word_builder"]
+            { word: "Violin", img: "images/violin.jpg" },
+            { word: "Volcano", img: "images/volcano.jpg" },
+            { word: "Van", img: "images/van.jpg" }
+        ]
     },
     W: {
         name: "W",
+        upper: "W",
+        lower: "w",
         sound: "w",
+        example: "Whale",
         words: [
-            { word: "Whale", img: "https://cdn.pixabay.com/photo/2017/08/07/22/48/whale-2607905_640.jpg" },
-            { word: "Wolf", img: "https://cdn.pixabay.com/photo/2018/05/27/18/33/wolf-3434185_640.jpg" },
-            { word: "Watermelon", img: "https://cdn.pixabay.com/photo/2017/07/08/15/44/watermelon-2484379_640.jpg" }
-        ],
-        games: ["syllable_sort", "picture_match"]
+            { word: "Whale", img: "images/whale.jpg" },
+            { word: "Wolf", img: "images/wolf.jpg" },
+            { word: "Watermelon", img: "images/watermelon.jpg" }
+        ]
     },
     X: {
         name: "X",
+        upper: "X",
+        lower: "x",
         sound: "ks",
+        example: "Xylophone",
         words: [
-            { word: "Xylophone", img: "https://cdn.pixabay.com/photo/2019/05/02/12/27/xylophone-4172728_640.jpg" },
-            { word: "X-ray", img: "https://cdn.pixabay.com/photo/2016/02/16/19/02/xray-1202486_640.jpg" },
-            { word: "Fox", img: "https://cdn.pixabay.com/photo/2017/07/19/20/33/fox-2520657_640.jpg" }
-        ],
-        games: ["initial_sound_match", "memory_match"]
+            { word: "Xylophone", img: "images/xylophone.jpg" },
+            { word: "X-ray", img: "images/xray.jpg" },
+            { word: "Fox", img: "images/fox.jpg" }
+        ]
     },
     Y: {
         name: "Y",
+        upper: "Y",
+        lower: "y",
         sound: "j",
+        example: "Yak",
         words: [
-            { word: "Yak", img: "https://cdn.pixabay.com/photo/2018/09/25/01/27/yak-3701417_640.jpg" },
-            { word: "Yarn", img: "https://cdn.pixabay.com/photo/2017/08/06/12/06/yarn-2592036_640.jpg" },
-            { word: "Yellow", img: "https://cdn.pixabay.com/photo/2017/01/15/21/01/sunflower-1982662_640.jpg" }
-        ],
-        games: ["find_the_letter", "drag_and_drop"]
+            { word: "Yak", img: "images/yak.jpg" },
+            { word: "Yarn", img: "images/yarn.jpg" },
+            { word: "Yellow", img: null, tile: true }
+        ]
     },
     Z: {
         name: "Z",
+        upper: "Z",
+        lower: "z",
         sound: "z",
+        example: "Zebra",
         words: [
-            { word: "Zebra", img: "https://cdn.pixabay.com/photo/2018/02/26/22/24/zebra-3184390_640.jpg" },
-            { word: "Zoo", img: "https://cdn.pixabay.com/photo/2018/06/16/21/15/zoo-3479226_640.jpg" },
-            { word: "Zipper", img: "https://cdn.pixabay.com/photo/2017/08/06/09/51/zipper-2589386_640.jpg" }
-        ],
-        games: ["initial_sound_match", "word_builder"]
+            { word: "Zebra", img: "images/zebra.jpg" },
+            { word: "Zoo", img: "images/zoo.jpg" },
+            { word: "Zipper", img: "images/zipper.jpg" }
+        ]
     }
 };
 
-// Get number of games for each letter
-function getGamesCount(letter) {
-    return lettersData[letter]?.games.length || 2;
-}
-
-// Additional data for words and sentences
+// Flat word list, built from lettersData so counts can never drift.
 const wordsData = [];
 const sentencesData = [];
-
-// Collect all words from all letters
 for (const [letter, data] of Object.entries(lettersData)) {
     data.words.forEach(wordObj => {
-        wordsData.push({
-            letter: letter,
-            word: wordObj.word,
-            img: wordObj.img,
-            example: getExampleSentence(wordObj.word)
-        });
+        const example = getExampleSentence(wordObj.word);
+        wordsData.push({ letter: letter, word: wordObj.word, img: wordObj.img, tile: !!wordObj.tile, example: example });
+        sentencesData.push({ letter: letter, word: wordObj.word, sentence: example });
     });
 }
 
-// Helper functions for example sentences
 function getExampleSentence(word) {
     const examples = {
         "Apple": "I eat an apple every day.",
@@ -295,10 +343,18 @@ function getExampleSentence(word) {
         "Sun": "The sun is shining.",
         "Star": "The star is bright in the sky."
     };
-    return examples[word] || `This is a ${word}.`;
+    if (examples[word]) return examples[word];
+    const article = /^[aeiou]/i.test(word) ? "an" : "a";
+    return "This is " + article + " " + word.toLowerCase() + ".";
 }
 
-// Export data for use in other pages
+// Kept for backward compatibility with older pages. The old per-letter
+// "games" lists were unverified claims, so they were removed; this
+// honestly reports 0 rather than inventing a count.
+function getGamesCount(letter) {
+    return 0;
+}
+
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { lettersData, wordsData, sentencesData, getGamesCount };
+    module.exports = { lettersData, wordsData, sentencesData, getGamesCount, getExampleSentence };
 }

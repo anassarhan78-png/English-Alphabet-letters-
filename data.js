@@ -10,7 +10,7 @@ const lettersData = {
             { word: "Apple", img: "images/words/apple.jpg" },
             { word: "Ant", img: "images/words/ant.jpg" },
             { word: "Alligator", img: "images/words/alligator.jpg" },
-            { word: "Airplane", img: "images/words/airplane.jpg" }
+            { word: "Acorn", img: "images/words/acorn.jpg" }
         ]
     },
     B: {
@@ -180,7 +180,7 @@ const lettersData = {
         words: [
             { word: "Octopus", img: "images/words/octopus.jpg" },
             { word: "Orange", img: "images/words/orange.jpg" },
-            { word: "Owl", img: "images/words/owl.jpg" }
+            { word: "Ocean", img: "images/words/ocean.jpg" }
         ]
     },
     P: {

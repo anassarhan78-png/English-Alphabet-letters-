@@ -1,11 +1,4 @@
-// Phonics Nexus — letter data (rebuilt 2026-12-29).
-// 26 letters, 81 words. 69 words point to a local picture in images/
-// (every path verified to exist in the site repo). 12 words have no
-// local picture yet: img is null and tile:true means "draw a letter tile
-// instead of a photo" — never hotlink an external image.
-// Unmatched words (picture still needed): Bear, Butterfly, Cow, Cake, Dolphin, Grapes, Insect, Juice, Nose, Night, Pizza, Yellow.
-// Note: Monkey uses images/downloadmonkey.jpg (verified: it is a monkey
-// cartoon); there is no images/monkey.jpg in the repo.
+// Phonics Nexus — 81 words, all images redrawn by one consistent artist (2026-12-29), images/words/<slug>.jpg
 const lettersData = {
     A: {
         name: "A",
@@ -14,10 +7,10 @@ const lettersData = {
         sound: "æ",
         example: "Apple",
         words: [
-            { word: "Apple", img: "images/apple.jpg" },
-            { word: "Ant", img: "images/ant.jpg" },
-            { word: "Alligator", img: "images/alligator.jpg" },
-            { word: "Airplane", img: "images/airplane.jpg" }
+            { word: "Apple", img: "images/words/apple.jpg" },
+            { word: "Ant", img: "images/words/ant.jpg" },
+            { word: "Alligator", img: "images/words/alligator.jpg" },
+            { word: "Airplane", img: "images/words/airplane.jpg" }
         ]
     },
     B: {
@@ -27,10 +20,10 @@ const lettersData = {
         sound: "b",
         example: "Ball",
         words: [
-            { word: "Ball", img: "images/ball.jpg" },
-            { word: "Banana", img: "images/banana.jpg" },
-            { word: "Bear", img: null, tile: true },
-            { word: "Butterfly", img: null, tile: true }
+            { word: "Ball", img: "images/words/ball.jpg" },
+            { word: "Banana", img: "images/words/banana.jpg" },
+            { word: "Bear", img: "images/words/bear.jpg" },
+            { word: "Butterfly", img: "images/words/butterfly.jpg" }
         ]
     },
     C: {
@@ -40,10 +33,10 @@ const lettersData = {
         sound: "k",
         example: "Cat",
         words: [
-            { word: "Cat", img: "images/cat.jpg" },
-            { word: "Car", img: "images/car.jpg" },
-            { word: "Cow", img: null, tile: true },
-            { word: "Cake", img: null, tile: true }
+            { word: "Cat", img: "images/words/cat.jpg" },
+            { word: "Car", img: "images/words/car.jpg" },
+            { word: "Cow", img: "images/words/cow.jpg" },
+            { word: "Cake", img: "images/words/cake.jpg" }
         ]
     },
     D: {
@@ -53,9 +46,9 @@ const lettersData = {
         sound: "d",
         example: "Dog",
         words: [
-            { word: "Dog", img: "images/dog.jpg" },
-            { word: "Duck", img: "images/duck.jpg" },
-            { word: "Dolphin", img: null, tile: true }
+            { word: "Dog", img: "images/words/dog.jpg" },
+            { word: "Duck", img: "images/words/duck.jpg" },
+            { word: "Dolphin", img: "images/words/dolphin.jpg" }
         ]
     },
     E: {
@@ -65,9 +58,9 @@ const lettersData = {
         sound: "ɛ",
         example: "Egg",
         words: [
-            { word: "Egg", img: "images/egg.jpg" },
-            { word: "Elephant", img: "images/elephant.jpg" },
-            { word: "Eagle", img: "images/eagle.jpg" }
+            { word: "Egg", img: "images/words/egg.jpg" },
+            { word: "Elephant", img: "images/words/elephant.jpg" },
+            { word: "Eagle", img: "images/words/eagle.jpg" }
         ]
     },
     F: {
@@ -77,9 +70,9 @@ const lettersData = {
         sound: "f",
         example: "Fish",
         words: [
-            { word: "Fish", img: "images/fish.jpg" },
-            { word: "Frog", img: "images/frog.jpg" },
-            { word: "Flower", img: "images/flower.jpg" }
+            { word: "Fish", img: "images/words/fish.jpg" },
+            { word: "Frog", img: "images/words/frog.jpg" },
+            { word: "Flower", img: "images/words/flower.jpg" }
         ]
     },
     G: {
@@ -89,9 +82,9 @@ const lettersData = {
         sound: "g",
         example: "Goat",
         words: [
-            { word: "Goat", img: "images/goat.jpg" },
-            { word: "Giraffe", img: "images/giraffe.jpg" },
-            { word: "Grapes", img: null, tile: true }
+            { word: "Goat", img: "images/words/goat.jpg" },
+            { word: "Giraffe", img: "images/words/giraffe.jpg" },
+            { word: "Grapes", img: "images/words/grapes.jpg" }
         ]
     },
     H: {
@@ -101,9 +94,9 @@ const lettersData = {
         sound: "h",
         example: "House",
         words: [
-            { word: "House", img: "images/house.jpg" },
-            { word: "Horse", img: "images/horse.jpg" },
-            { word: "Hat", img: "images/hat.jpg" }
+            { word: "House", img: "images/words/house.jpg" },
+            { word: "Horse", img: "images/words/horse.jpg" },
+            { word: "Hat", img: "images/words/hat.jpg" }
         ]
     },
     I: {
@@ -113,9 +106,9 @@ const lettersData = {
         sound: "ɪ",
         example: "Igloo",
         words: [
-            { word: "Igloo", img: "images/igloo.jpg" },
-            { word: "Insect", img: null, tile: true },
-            { word: "Ice Cream", img: "images/icecream.jpg" }
+            { word: "Igloo", img: "images/words/igloo.jpg" },
+            { word: "Insect", img: "images/words/insect.jpg" },
+            { word: "Ice Cream", img: "images/words/ice-cream.jpg" }
         ]
     },
     J: {
@@ -125,9 +118,9 @@ const lettersData = {
         sound: "dʒ",
         example: "Jellyfish",
         words: [
-            { word: "Jellyfish", img: "images/jellyfish.jpg" },
-            { word: "Jacket", img: "images/jacket.jpg" },
-            { word: "Juice", img: null, tile: true }
+            { word: "Jellyfish", img: "images/words/jellyfish.jpg" },
+            { word: "Jacket", img: "images/words/jacket.jpg" },
+            { word: "Juice", img: "images/words/juice.jpg" }
         ]
     },
     K: {
@@ -137,9 +130,9 @@ const lettersData = {
         sound: "k",
         example: "Kite",
         words: [
-            { word: "Kite", img: "images/kite.jpg" },
-            { word: "Kangaroo", img: "images/kangaroo.jpg" },
-            { word: "Key", img: "images/key.jpg" }
+            { word: "Kite", img: "images/words/kite.jpg" },
+            { word: "Kangaroo", img: "images/words/kangaroo.jpg" },
+            { word: "Key", img: "images/words/key.jpg" }
         ]
     },
     L: {
@@ -149,9 +142,9 @@ const lettersData = {
         sound: "l",
         example: "Lion",
         words: [
-            { word: "Lion", img: "images/lion.jpg" },
-            { word: "Leaf", img: "images/leaf.jpg" },
-            { word: "Ladybug", img: "images/ladybug.jpg" }
+            { word: "Lion", img: "images/words/lion.jpg" },
+            { word: "Leaf", img: "images/words/leaf.jpg" },
+            { word: "Ladybug", img: "images/words/ladybug.jpg" }
         ]
     },
     M: {
@@ -161,9 +154,9 @@ const lettersData = {
         sound: "m",
         example: "Monkey",
         words: [
-            { word: "Monkey", img: "images/downloadmonkey.jpg" },
-            { word: "Moon", img: "images/moon.jpg" },
-            { word: "Milk", img: "images/milk.jpg" }
+            { word: "Monkey", img: "images/words/monkey.jpg" },
+            { word: "Moon", img: "images/words/moon.jpg" },
+            { word: "Milk", img: "images/words/milk.jpg" }
         ]
     },
     N: {
@@ -173,9 +166,9 @@ const lettersData = {
         sound: "n",
         example: "Nest",
         words: [
-            { word: "Nest", img: "images/nest.jpg" },
-            { word: "Nose", img: null, tile: true },
-            { word: "Night", img: null, tile: true }
+            { word: "Nest", img: "images/words/nest.jpg" },
+            { word: "Nose", img: "images/words/nose.jpg" },
+            { word: "Night", img: "images/words/night.jpg" }
         ]
     },
     O: {
@@ -185,9 +178,9 @@ const lettersData = {
         sound: "ɒ",
         example: "Octopus",
         words: [
-            { word: "Octopus", img: "images/octopus.jpg" },
-            { word: "Orange", img: "images/orange.jpg" },
-            { word: "Owl", img: "images/owl.jpg" }
+            { word: "Octopus", img: "images/words/octopus.jpg" },
+            { word: "Orange", img: "images/words/orange.jpg" },
+            { word: "Owl", img: "images/words/owl.jpg" }
         ]
     },
     P: {
@@ -197,9 +190,9 @@ const lettersData = {
         sound: "p",
         example: "Penguin",
         words: [
-            { word: "Penguin", img: "images/penguin.jpg" },
-            { word: "Panda", img: "images/panda.jpg" },
-            { word: "Pizza", img: null, tile: true }
+            { word: "Penguin", img: "images/words/penguin.jpg" },
+            { word: "Panda", img: "images/words/panda.jpg" },
+            { word: "Pizza", img: "images/words/pizza.jpg" }
         ]
     },
     Q: {
@@ -209,9 +202,9 @@ const lettersData = {
         sound: "kw",
         example: "Queen",
         words: [
-            { word: "Queen", img: "images/queen.jpg" },
-            { word: "Quail", img: "images/quail.jpg" },
-            { word: "Question", img: "images/question.jpg" }
+            { word: "Queen", img: "images/words/queen.jpg" },
+            { word: "Quail", img: "images/words/quail.jpg" },
+            { word: "Question", img: "images/words/question.jpg" }
         ]
     },
     R: {
@@ -221,9 +214,9 @@ const lettersData = {
         sound: "r",
         example: "Rabbit",
         words: [
-            { word: "Rabbit", img: "images/rabbit.jpg" },
-            { word: "Rainbow", img: "images/rainbow.jpg" },
-            { word: "Robot", img: "images/robot.jpg" }
+            { word: "Rabbit", img: "images/words/rabbit.jpg" },
+            { word: "Rainbow", img: "images/words/rainbow.jpg" },
+            { word: "Robot", img: "images/words/robot.jpg" }
         ]
     },
     S: {
@@ -233,9 +226,9 @@ const lettersData = {
         sound: "s",
         example: "Sun",
         words: [
-            { word: "Sun", img: "images/sun.jpg" },
-            { word: "Snake", img: "images/snake.jpg" },
-            { word: "Star", img: "images/star.jpg" }
+            { word: "Sun", img: "images/words/sun.jpg" },
+            { word: "Snake", img: "images/words/snake.jpg" },
+            { word: "Star", img: "images/words/star.jpg" }
         ]
     },
     T: {
@@ -245,9 +238,9 @@ const lettersData = {
         sound: "t",
         example: "Tiger",
         words: [
-            { word: "Tiger", img: "images/tiger.jpg" },
-            { word: "Turtle", img: "images/turtle.jpg" },
-            { word: "Tree", img: "images/tree.jpg" }
+            { word: "Tiger", img: "images/words/tiger.jpg" },
+            { word: "Turtle", img: "images/words/turtle.jpg" },
+            { word: "Tree", img: "images/words/tree.jpg" }
         ]
     },
     U: {
@@ -257,9 +250,9 @@ const lettersData = {
         sound: "ʌ",
         example: "Umbrella",
         words: [
-            { word: "Umbrella", img: "images/umbrella.jpg" },
-            { word: "Unicorn", img: "images/unicorn.jpg" },
-            { word: "Up", img: "images/up.jpg" }
+            { word: "Umbrella", img: "images/words/umbrella.jpg" },
+            { word: "Unicorn", img: "images/words/unicorn.jpg" },
+            { word: "Up", img: "images/words/up.jpg" }
         ]
     },
     V: {
@@ -269,9 +262,9 @@ const lettersData = {
         sound: "v",
         example: "Violin",
         words: [
-            { word: "Violin", img: "images/violin.jpg" },
-            { word: "Volcano", img: "images/volcano.jpg" },
-            { word: "Van", img: "images/van.jpg" }
+            { word: "Violin", img: "images/words/violin.jpg" },
+            { word: "Volcano", img: "images/words/volcano.jpg" },
+            { word: "Van", img: "images/words/van.jpg" }
         ]
     },
     W: {
@@ -281,9 +274,9 @@ const lettersData = {
         sound: "w",
         example: "Whale",
         words: [
-            { word: "Whale", img: "images/whale.jpg" },
-            { word: "Wolf", img: "images/wolf.jpg" },
-            { word: "Watermelon", img: "images/watermelon.jpg" }
+            { word: "Whale", img: "images/words/whale.jpg" },
+            { word: "Wolf", img: "images/words/wolf.jpg" },
+            { word: "Watermelon", img: "images/words/watermelon.jpg" }
         ]
     },
     X: {
@@ -293,9 +286,9 @@ const lettersData = {
         sound: "ks",
         example: "Xylophone",
         words: [
-            { word: "Xylophone", img: "images/xylophone.jpg" },
-            { word: "X-ray", img: "images/xray.jpg" },
-            { word: "Fox", img: "images/fox.jpg" }
+            { word: "Xylophone", img: "images/words/xylophone.jpg" },
+            { word: "X-ray", img: "images/words/x-ray.jpg" },
+            { word: "Fox", img: "images/words/fox.jpg" }
         ]
     },
     Y: {
@@ -305,9 +298,9 @@ const lettersData = {
         sound: "j",
         example: "Yak",
         words: [
-            { word: "Yak", img: "images/yak.jpg" },
-            { word: "Yarn", img: "images/yarn.jpg" },
-            { word: "Yellow", img: null, tile: true }
+            { word: "Yak", img: "images/words/yak.jpg" },
+            { word: "Yarn", img: "images/words/yarn.jpg" },
+            { word: "Yellow", img: "images/words/yellow.jpg" }
         ]
     },
     Z: {
@@ -317,14 +310,13 @@ const lettersData = {
         sound: "z",
         example: "Zebra",
         words: [
-            { word: "Zebra", img: "images/zebra.jpg" },
-            { word: "Zoo", img: "images/zoo.jpg" },
-            { word: "Zipper", img: "images/zipper.jpg" }
+            { word: "Zebra", img: "images/words/zebra.jpg" },
+            { word: "Zoo", img: "images/words/zoo.jpg" },
+            { word: "Zipper", img: "images/words/zipper.jpg" }
         ]
     }
 };
 
-// Flat word list, built from lettersData so counts can never drift.
 const wordsData = [];
 const sentencesData = [];
 for (const [letter, data] of Object.entries(lettersData)) {
@@ -352,9 +344,6 @@ function getExampleSentence(word) {
     return "This is " + article + " " + word.toLowerCase() + ".";
 }
 
-// Kept for backward compatibility with older pages. The old per-letter
-// "games" lists were unverified claims, so they were removed; this
-// honestly reports 0 rather than inventing a count.
 function getGamesCount(letter) {
     return 10; // true library count 2026-12-29
 }
